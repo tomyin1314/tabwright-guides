@@ -59,4 +59,5 @@ Declared in `manifest.json`:
 
 - [How Tab Group Preservation & Crash Snapshots Work](docs/tab-group-preservation.md) — why flat session savers lose Chrome/Edge group names and colors, and the exact MV3 `chrome.tabs.group` + `chrome.tabGroups.update` restore sequence.
 - [Tab Manager Comparison Matrix (2026)](docs/comparison-matrix.md) — objective comparison of Tabwright vs OneTab, Session Buddy, Workona, Toby, Tab Session Manager, Tab Manager Plus, and Sidebery.
+- [Tablewright vs Table Capture vs Instant Data Scraper (2026)](docs/tablewright-vs-table-capture.md) — offline Edge/Chrome HTML table-to-Excel/CSV/Markdown exporter comparison.
 - [Permissions & Local-First Privacy Audit](docs/permissions-and-privacy.md) — full breakdown of the 5 MV3 permissions and zero-telemetry architecture.
