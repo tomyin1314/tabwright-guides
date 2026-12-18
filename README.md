@@ -15,6 +15,7 @@ Everything runs locally on your computer with **no account**, **no analytics**, 
 ## Quick Links
 
 - **Official Site:** [tabwright.dev](https://tabwright.dev/) · [中文介绍页](https://tabwright.dev/zh/)
+- **37-Second Demo Video (YouTube):** https://www.youtube.com/watch?v=8RYnnSvSUFk
 - **Chrome Web Store:** [Install Tabwright for Chrome](https://chromewebstore.google.com/detail/kkbickdhokfkpigkpbciccoilbhhemno)
 - **Microsoft Edge Add-ons:** [Install Tabwright for Edge](https://microsoftedge.microsoft.com/addons/detail/lhkfnaflbdeogdmlbnfjhojkeilcljje)
 - **Comparisons & Guides:**
@@ -62,5 +63,5 @@ Declared in `manifest.json`:
 - [Tablewright vs Table Capture vs Instant Data Scraper (2026)](docs/tablewright-vs-table-capture.md) — offline Edge/Chrome HTML table-to-Excel/CSV/Markdown exporter comparison.
 - [Permissions & Local-First Privacy Audit](docs/permissions-and-privacy.md) — full breakdown of the 5 MV3 permissions and zero-telemetry architecture.
 - **Community & Companion Extensions:**
-  - [MV3 Tab Groups & Crash Snapshots Engineering Post (Dev.to)](https://dev.to/jun_yin_6302a0bd8ff9871c1/preserving-native-browser-tab-groups-crash-snapshots-in-chromeedge-mv3-without-cloud-sync-5fog) · [Tabwright on Indie Hackers](https://www.indiehackers.com/product/tabwright)
+  - [Tabwright 37s Demo Video (YouTube)](https://www.youtube.com/watch?v=8RYnnSvSUFk) · [MV3 Tab Groups & Crash Snapshots Engineering Post (Dev.to)](https://dev.to/jun_yin_6302a0bd8ff9871c1/preserving-native-browser-tab-groups-crash-snapshots-in-chromeedge-mv3-without-cloud-sync-5fog) · [Tabwright on Indie Hackers](https://www.indiehackers.com/product/tabwright) · [Tabwright Guides on LibHunt](https://www.libhunt.com/r/tabwright-guides)
   - Companion free tool: **[Fast Keyword Highlighter](https://tabwright.dev/fast-keyword-highlighter/)** ([DOM Performance Notes on Dev.to](https://dev.to/jun_yin_6302a0bd8ff9871c1/highlighting-1000-custom-keywords-in-350ms-on-any-webpage-without-breaking-reactspa-doms-2b64) · [Indie Hackers](https://www.indiehackers.com/product/fast-keyword-highlighter))
