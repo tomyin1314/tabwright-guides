@@ -65,3 +65,10 @@ Declared in `manifest.json`:
 - **Community & Companion Extensions:**
   - [Tabwright 37s Demo Video (YouTube)](https://www.youtube.com/watch?v=8RYnnSvSUFk) · [MV3 Tab Groups & Crash Snapshots Engineering Post (Dev.to)](https://dev.to/jun_yin_6302a0bd8ff9871c1/preserving-native-browser-tab-groups-crash-snapshots-in-chromeedge-mv3-without-cloud-sync-5fog) · [Tabwright on Indie Hackers](https://www.indiehackers.com/product/tabwright) · [Tabwright Guides on LibHunt](https://www.libhunt.com/r/tabwright-guides)
   - Companion free tool: **[Fast Keyword Highlighter](https://tabwright.dev/fast-keyword-highlighter/)** ([DOM Performance Notes on Dev.to](https://dev.to/jun_yin_6302a0bd8ff9871c1/highlighting-1000-custom-keywords-in-350ms-on-any-webpage-without-breaking-reactspa-doms-2b64) · [Indie Hackers](https://www.indiehackers.com/product/fast-keyword-highlighter))
+
+---
+
+## Free Offline Browser Bookmark & Session Micro-Tools (0 URLs Uploaded)
+
+- **[All Free Bookmark & Tab Session Tools Hub](https://tomyin1314.github.io/tabwright-guides/tools/)**
+- **[Browser Bookmarks HTML & Session JSON Offline Deduplicator, Tracking-URL Cleaner & Domain Organizer](https://tomyin1314.github.io/tabwright-guides/tools/browser-bookmarks-session-deduplicator-cleaner.html)** — deduplicates Chrome/Edge/Brave/Firefox/Safari ookmarks.html and JSON tab dumps locally, strips 35+ tracking parameters (utm_*, bclid, gclid, msclkid, mc_eid, si, spm), flags unsafe javascript: links, and exports re-importable HTML, Markdown Knowledge Index, or clean JSON.

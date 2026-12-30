@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Browser Bookmark &amp; Tab Session Tools | Tabwright</title>
+  <meta name="description" content="Offline browser utilities to deduplicate Chrome and Edge bookmarks HTML, strip UTM tracking parameters, clean tab session JSON exports, and sort by domain.">
+  <link rel="canonical" href="https://tomyin1314.github.io/tabwright-guides/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Browser Bookmark &amp; Tab Session Tools | Tabwright">
+  <meta property="og:description" content="Offline browser utilities to deduplicate Chrome and Edge bookmarks HTML, strip UTM tracking parameters, clean tab session JSON exports, and sort by domain.">
+  <meta property="og:url" content="https://tomyin1314.github.io/tabwright-guides/tools/">
+  <link rel="stylesheet" href="./assets/tabwright-tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tabwright Guides",
+            "item": "https://tomyin1314.github.io/tabwright-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Bookmark & Tab Session Tools",
+            "item": "https://tomyin1314.github.io/tabwright-guides/tools/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Tabwright Free Offline Bookmark & Tab Session Utilities",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/tabwright-guides/tools/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright",
+          "url": "https://tabwright.dev/"
+        },
+        "featureList": [
+          "Deduplicates Chrome, Edge, Brave, Firefox, and Safari Netscape Bookmarks HTML exports offline",
+          "Strips 35+ UTM, fbclid, gclid, msclkid, mc_eid, si, and spm tracking query parameters",
+          "Exports re-importable Bookmarks HTML, Markdown research indexes, and clean Tab Session JSON"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my browser bookmarks or research tab URLs uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Your bookmark history contains internal company URLs, private search queries, and project research. Every utility here executes 100% locally in your browser memory with zero network calls, zero analytics scripts, and zero external CDNs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does stripping tracking parameters break YouTube timestamps or search links?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Our deterministic allow/block scrubber removes marketing trackers (utm_*, fbclid, gclid, msclkid, mc_eid, igshid, si, spm, _hsenc) while preserving functional parameters like YouTube ?v= and ?t=, Hacker News ?id=, and search/pagination parameters (?q=, ?page=)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I prevent duplicate tabs and preserve Chrome/Edge Tab Groups automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use this free offline cleaner for exported bookmarks.html files and archived JSON dumps. Install Tabwright for Chrome or Microsoft Edge to close live duplicate tabs in one click, preserve native Tab Group names and colors, and keep automatic local crash snapshots."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Offline Browser Execution &middot; 0 URLs Uploaded &middot; Zero Telemetry</span>
+      <span>Built by <a href="https://tabwright.dev/?utm_source=tabwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Tabwright &amp; FolioLM</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">TB</span>
+        <span>Tabwright Tools</span>
+        <span class="brand-sub">Offline Bookmark &amp; Session Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html" aria-current="page">All Tools</a>
+        <a href="./browser-bookmarks-session-deduplicator-cleaner.html">Bookmarks &amp; Session Cleaner</a>
+        <a href="https://tomyin1314.github.io/tabwright-guides/">Architecture Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/tabwright-guides/">Tabwright Guides</a>
+      <span>/</span>
+      <span>Free Bookmark &amp; Tab Session Tools</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Privacy-First Browser Hygiene &middot; Zero Cloud Sync</span>
+      <h1>Clean, Deduplicate &amp; Organize Years of Browser Bookmarks Offline</h1>
+      <p class="hero-lead">
+        Years of multi-browser sync leave <code>bookmarks.html</code> exports bloated with duplicate links across folders, 200-character UTM tracking strings, dead <code>about:blank</code> tabs, and 10 MB inline Base64 icons. Clean everything locally in seconds without handing your browsing history to a cloud extension.
+      </p>
+    </section>
+
+    <section class="tool-grid" aria-label="Available bookmark and tab tools">
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-pass">Featured Tool &middot; Netscape HTML + Session JSON</span>
+          <h2><a href="./browser-bookmarks-session-deduplicator-cleaner.html">Browser Bookmarks HTML &amp; Session JSON Offline Deduplicator &amp; URL Cleaner</a></h2>
+          <p>Drop a Chrome, Edge, Brave, Firefox, or Safari <code>bookmarks.html</code> export—or paste a JSON / OneTab session dump—to strip trackers, remove duplicates, and re-export.</p>
+          <ul class="feature-list">
+            <li>Strips 35+ marketing trackers (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, <code>mc_eid</code>, <code>si</code>, <code>spm</code>)</li>
+            <li>Keeps functional query params (YouTube <code>?v=</code> &amp; <code>?t=</code>, <code>?q=</code>, <code>?id=</code>, <code>?page=</code>)</li>
+            <li>Flags dangerous <code>javascript:</code> / <code>data:</code> schemes &amp; empty <code>chrome://newtab</code> clutter</li>
+            <li>Exports re-importable Netscape HTML (original folders or grouped by Top Domain), Markdown &amp; JSON</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./browser-bookmarks-session-deduplicator-cleaner.html">Open Bookmarks &amp; Session Cleaner &rarr;</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-info">Architecture Guides &middot; MV3 Privacy</span>
+          <h2><a href="https://tomyin1314.github.io/tabwright-guides/">Native Tab Group Preservation &amp; Zero-Host-Permission MV3 Docs</a></h2>
+          <p>Read our open engineering benchmarks comparing local-first session managers against cloud-synced workspace extensions:</p>
+          <ul class="feature-list">
+            <li>How Chrome &amp; Edge <code>chrome.tabGroups</code> names and colors survive browser restarts</li>
+            <li>2026 Comparison Matrix: Tabwright vs OneTab, Session Buddy, Workona &amp; Toby</li>
+            <li>Auditing MV3 extensions for zero <code>&lt;all_urls&gt;</code> host permissions</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="https://tomyin1314.github.io/tabwright-guides/">Read Technical Guides &rarr;</a>
+      </article>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Are my browser bookmarks or research tab URLs uploaded anywhere?</h3>
+          <p>Never. Bookmark exports routinely contain internal admin URLs, private client doc links, and personal search queries. All parsing and export generation run 100% locally in your browser tab with zero external scripts or network calls.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does stripping tracking parameters break YouTube timestamps or search links?</h3>
+          <p>No. Only known tracking parameters (such as <code>utm_source</code>, <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, <code>mc_eid</code>, <code>igshid</code>, <code>si</code>, <code>spm</code>, and <code>_hsenc</code>) are removed, leaving <code>?v=</code>, <code>?t=</code>, <code>?id=</code>, <code>?q=</code>, and <code>?page=</code> intact.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I prevent duplicate tabs and preserve Chrome/Edge Tab Groups automatically?</h3>
+          <p>Install <strong>Tabwright</strong> on Chrome or Microsoft Edge to deduplicate live open tabs in one click, switch project Spaces via <code>Alt+1&hellip;9</code>, preserve native Tab Group titles and colors, and maintain automatic local crash snapshots.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="Tabwright Pro and FolioLM flywheel callout">
+      <h2>Keep Live Browser Tabs Deduplicated &amp; Turn Research Sessions Into Structured Docs</h2>
+      <p>
+        Done cleaning old bookmark exports? Keep your daily browser workspace spotless with <strong>Tabwright Pro</strong>, and export your NotebookLM research syntheses into clean Markdown, PDF, or EPUB deliverables with <strong>FolioLM Exporter</strong>.
+      </p>
+      <div class="flywheel-dual-grid">
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-pass">$6.99 One-Time &middot; 0 Host Permissions</span>
+            <h3>Tabwright Pro — Live Tab Groups &amp; Spaces</h3>
+            <p>1-click live duplicate tab closer, native Chrome/Edge Tab Group name &amp; color preservation, persistent Side Panel, unlimited project Spaces, and automatic crash snapshots.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-primary" href="https://tabwright.dev/?utm_source=tabwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Get Tabwright</a>
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/kkbickdhokfkpigkpbciccoilbhhemno">Chrome Store</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/lhkfnaflbdeogdmlbnfjhojkeilcljje">Edge Add-ons</a>
+          </div>
+        </div>
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-info">NotebookLM Research Workflow</span>
+            <h3>FolioLM Exporter — NotebookLM to Markdown &amp; PDF</h3>
+            <p>Turn curated research links and Google NotebookLM briefings, Q&amp;A threads, and citations into formatted Markdown, Obsidian notes, Word, PDF, and EPUB packages locally.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-success" href="https://foliolm.tabwright.dev/?utm_source=tabwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Explore FolioLM Exporter &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright Labs &middot; <a href="https://tabwright.dev/">Tabwright</a> &middot; <a href="https://foliolm.tabwright.dev/">FolioLM</a> &middot; <a href="https://tabwright.dev/tables/">Tablewright</a> &middot; <a href="https://tabwright.dev/epub/">Readwright</a> &middot; <a href="https://sheetledger.tabwright.dev/">SheetLedger</a></div>
+      <div>
+        <a href="../sitemap.xml">Sitemap</a> &middot;
+        <a href="https://tomyin1314.github.io/tabwright-guides/">Tabwright Guides</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

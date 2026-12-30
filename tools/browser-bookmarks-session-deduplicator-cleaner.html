@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Bookmarks HTML &amp; Tab Session Deduplicator Cleaner</title>
+  <meta name="description" content="Deduplicate Chrome, Edge, Firefox, and Safari bookmarks HTML or JSON tab sessions locally. Strip 35+ UTM trackers and export clean HTML, Markdown, or JSON.">
+  <link rel="canonical" href="https://tomyin1314.github.io/tabwright-guides/tools/browser-bookmarks-session-deduplicator-cleaner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Browser Bookmarks HTML &amp; Tab Session Deduplicator Cleaner">
+  <meta property="og:description" content="Deduplicate Chrome, Edge, Firefox, and Safari bookmarks HTML or JSON tab sessions locally. Strip 35+ UTM trackers and export clean HTML, Markdown, or JSON.">
+  <meta property="og:url" content="https://tomyin1314.github.io/tabwright-guides/tools/browser-bookmarks-session-deduplicator-cleaner.html">
+  <link rel="stylesheet" href="./assets/tabwright-tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tabwright Guides",
+            "item": "https://tomyin1314.github.io/tabwright-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Bookmark & Tab Session Tools",
+            "item": "https://tomyin1314.github.io/tabwright-guides/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Browser Bookmarks HTML & Tab Session Deduplicator Cleaner",
+            "item": "https://tomyin1314.github.io/tabwright-guides/tools/browser-bookmarks-session-deduplicator-cleaner.html"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Browser Bookmarks HTML & Session JSON Offline Deduplicator, Tracking-URL Cleaner & Domain Organizer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/tabwright-guides/tools/browser-bookmarks-session-deduplicator-cleaner.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright",
+          "url": "https://tabwright.dev/"
+        },
+        "featureList": [
+          "Parses Netscape Bookmark HTML (Chrome, Edge, Brave, Firefox, Safari) preserving <H3> folder hierarchy",
+          "Parses JSON tab session exports and OneTab URL | Title lists",
+          "Strips 35+ tracking parameters (utm_*, fbclid, gclid, msclkid, mc_eid, igshid, si, spm, _hsenc, ref_src)",
+          "Flags dangerous javascript:/data: schemes and removes empty chrome://newtab and about:blank entries",
+          "Exports re-importable Netscape Bookmarks .html (original folders or grouped by Top Domain), Markdown .md, and Session .json"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I export my bookmarks.html file from Chrome, Edge, Brave, or Firefox?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Chrome, Edge, or Brave, press Ctrl+Shift+O (Cmd+Option+B on Mac) to open Bookmark Manager, click the top-right three-dot menu, and choose Export bookmarks. In Firefox, press Ctrl+Shift+O, open Import and Backup, and select Export Bookmarks to HTML. Drop that file here to clean and re-import."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will stripping tracking parameters merge links that looked different before?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes—that is one of the biggest wins. Two copies of the same article saved from an email newsletter (?utm_source=substack) and social media (?fbclid=...) normalize to the exact same canonical URL and deduplicate automatically, while functional parameters like YouTube ?v= and ?t= stay untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I preserve my original folder hierarchy or auto-group by Top Domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Preserve Original Folders if you already maintain curated project folders and only want duplicates and trackers removed. Switch to Auto-Group by Top Domain when consolidating messy Unsorted/Other Bookmarks dumps or research sessions so GitHub, arXiv, MDN, and YouTube links cluster cleanly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Browser-Local Bookmark &amp; URL Scrubber &middot; 0 Bytes Uploaded</span>
+      <span>Built by <a href="https://tabwright.dev/?utm_source=tabwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Tabwright &amp; FolioLM</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">TB</span>
+        <span>Tabwright Tools</span>
+        <span class="brand-sub">Offline Bookmark &amp; Session Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html">All Tools</a>
+        <a href="./browser-bookmarks-session-deduplicator-cleaner.html" aria-current="page">Bookmarks &amp; Session Cleaner</a>
+        <a href="https://tomyin1314.github.io/tabwright-guides/">Architecture Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/tabwright-guides/">Tabwright Guides</a>
+      <span>/</span>
+      <a href="./index.html">Free Bookmark &amp; Tab Session Tools</a>
+      <span>/</span>
+      <span>Bookmarks &amp; Session Deduplicator</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Netscape Bookmarks HTML + Session JSON + OneTab</span>
+      <h1>Browser Bookmarks &amp; Tab Session Offline Deduplicator &amp; Tracking Cleaner</h1>
+      <p class="hero-lead">
+        Drop a Chrome, Edge, Brave, Firefox, or Safari <code>bookmarks.html</code> file—or paste a JSON tab session—to strip 35+ tracking parameters (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, <code>mc_eid</code>, <code>si</code>, <code>spm</code>), eliminate duplicates, block unsafe <code>javascript:</code> schemes, and export clean HTML, Markdown, or JSON locally.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="bm-input-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="bm-input-heading">1. Load Bookmarks HTML / Session JSON or Test Sample</h2>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sample" id="btn-sample-chrome">Load 45-Bookmark Chrome HTML Sample</button>
+          <button type="button" class="btn btn-sample" id="btn-sample-session">Load Research Tab Session JSON</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="bm-dropzone">
+        <p><strong>Drag &amp; drop your exported <code>bookmarks.html</code> or session <code>.json</code> file here</strong>, or browse locally (<code>0</code> bytes uploaded)</p>
+        <input type="file" id="bm-file-input" accept=".html,.htm,.json,.txt">
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="select-folder-mode">Export Folder Organization</label>
+          <select id="select-folder-mode">
+            <option value="PRESERVE">Preserve Original &lt;H3&gt; Folder Hierarchy</option>
+            <option value="BY_DOMAIN">Auto-Group by Top Domain (github.com, arxiv.org...)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>&nbsp;</label>
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-strip-tracking" checked>
+            <label for="chk-strip-tracking">Strip 35+ Tracking Params (<code>utm_*</code>, <code>fbclid</code>, <code>si</code>)</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-trailing-slash" checked>
+            <label for="chk-trailing-slash">Normalize Trailing Slashes &amp; Query Order</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>&nbsp;</label>
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-upgrade-https" checked>
+            <label for="chk-upgrade-https">Upgrade Public <code>http://</code> &rarr; <code>https://</code></label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-ignore-hash">
+            <label for="chk-ignore-hash">Deduplicate <code>#hash</code> Section Fragments</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>&nbsp;</label>
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-keep-icons">
+            <label for="chk-keep-icons">Keep Inline <code>ICON</code> Base64 Data</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:1rem;">
+        <label for="bm-raw-input">Netscape Bookmarks HTML, Tab Session JSON, or OneTab <code>URL | Title</code> List</label>
+        <textarea class="code-input" id="bm-raw-input" spellcheck="false" placeholder="Paste <!DOCTYPE NETSCAPE-Bookmark-file-1>... or JSON session export here..."></textarea>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="btn-clean">Audit, Deduplicate &amp; Scrub URLs</button>
+        <button type="button" class="btn btn-success" id="btn-dl-html" disabled>Download Re-Importable Bookmarks (.html)</button>
+        <button type="button" class="btn btn-secondary" id="btn-dl-md" disabled>Download Markdown Knowledge Index (.md)</button>
+        <button type="button" class="btn btn-secondary" id="btn-dl-json" disabled>Download Clean Session (.json)</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="bm-audit-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="bm-audit-heading">2. Deduplication, Privacy Scrubbing &amp; Top Domains Dashboard</h2>
+        <span class="badge badge-pass" id="bm-status-badge">Ready</span>
+      </div>
+
+      <div id="bm-alerts"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Input Entries</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Clean Kept Links</div>
+          <div class="stat-value" id="stat-kept">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Duplicates Removed</div>
+          <div class="stat-value" id="stat-dups">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Polluted URLs Scrubbed</div>
+          <div class="stat-value" id="stat-tracked">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Dead / Unsafe Removed</div>
+          <div class="stat-value" id="stat-rejected">0</div>
+        </div>
+      </div>
+
+      <div id="top-domains-container" class="domain-chips" aria-label="Top bookmark domains"></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Folder / Group</th>
+              <th>Title</th>
+              <th>Cleaned Canonical URL</th>
+              <th>Hygiene Applied</th>
+            </tr>
+          </thead>
+          <tbody id="bm-preview-tbody">
+            <tr>
+              <td colspan="5" style="color:var(--ink-muted);">Load a sample or drop a bookmarks export above to inspect cleaned links.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Bookmark Deduplication &amp; Tracking-URL Hygiene FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How do I export my bookmarks.html file from Chrome, Edge, Brave, or Firefox?</h3>
+          <p>In Chrome, Edge, or Brave, press <code>Ctrl+Shift+O</code> (<code>Cmd+Option+B</code> on macOS) to open Bookmark Manager, click the top-right <code>&vellip;</code> menu, and click <strong>Export bookmarks</strong>. In Firefox, press <code>Ctrl+Shift+O</code> &rarr; <strong>Import and Backup</strong> &rarr; <strong>Export Bookmarks to HTML</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will stripping tracking parameters merge links that looked different before?</h3>
+          <p>Yes. Saving the same documentation page once from an email digest (<code>?utm_source=newsletter</code>) and once from X or Reddit (<code>?fbclid=...</code>) normally bypasses basic browser duplicate checks. Stripping 35+ tracking keys first collapses them into a single clean canonical link while preserving functional keys like YouTube <code>?v=</code> and <code>?t=</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I preserve my original folder hierarchy or auto-group by Top Domain?</h3>
+          <p>Keep <strong>Preserve Original &lt;H3&gt; Folder Hierarchy</strong> when cleaning an organized bookmark bar before re-importing. Switch to <strong>Auto-Group by Top Domain</strong> when sorting chaotic research tab dumps into domain folders or exporting a clean Markdown Knowledge Index for Obsidian or NotebookLM.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="Tabwright Pro and FolioLM Exporter callout">
+      <h2>Stop Tab Sprawl Live in Chrome &amp; Edge + Export NotebookLM Research</h2>
+      <p>
+        Want automatic duplicate-tab protection every day without manual HTML exports? Upgrade your live browser workflow with <strong>Tabwright Pro</strong>, and pair your cleaned research links with <strong>FolioLM Exporter</strong> for Google NotebookLM.
+      </p>
+      <div class="flywheel-dual-grid">
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-pass">$6.99 One-Time &middot; Up to 3 Computers</span>
+            <h3>Tabwright Pro — Live Tab Deduplication &amp; Spaces</h3>
+            <p>Close duplicate live tabs in 1 click, preserve native Chrome/Edge Tab Group names &amp; colors, switch project Spaces via keyboard, and keep local background crash snapshots with zero cloud accounts.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-primary" href="https://tabwright.dev/?utm_source=tabwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Try Tabwright Free</a>
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/kkbickdhokfkpigkpbciccoilbhhemno">Chrome Store</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/lhkfnaflbdeogdmlbnfjhojkeilcljje">Edge Add-ons</a>
+          </div>
+        </div>
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-info">Research Synthesis Flywheel</span>
+            <h3>FolioLM Exporter — NotebookLM to Markdown/PDF/EPUB</h3>
+            <p>Feed your cleaned research index into Google NotebookLM, then export citations, audio/study guides, and chat syntheses into publication-ready Markdown, Word, PDF, or EPUB locally.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-success" href="https://foliolm.tabwright.dev/?utm_source=tabwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Get FolioLM Exporter &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright Labs &middot; <a href="https://tabwright.dev/">Tabwright</a> &middot; <a href="https://foliolm.tabwright.dev/">FolioLM</a> &middot; <a href="https://tabwright.dev/tables/">Tablewright</a> &middot; <a href="https://tabwright.dev/epub/">Readwright</a> &middot; <a href="https://sheetledger.tabwright.dev/">SheetLedger</a></div>
+      <div>
+        <a href="./index.html">All Tools</a> &middot;
+        <a href="../sitemap.xml">Sitemap</a> &middot;
+        <a href="https://tomyin1314.github.io/tabwright-guides/">Tabwright Guides</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { cleanBookmarksAndSessions, BOOKMARK_SAMPLE_FIXTURES } from './assets/bookmark-cleaner-engine.mjs';
+
+    const rawInput = document.getElementById('bm-raw-input');
+    const folderModeSelect = document.getElementById('select-folder-mode');
+    const chkTracking = document.getElementById('chk-strip-tracking');
+    const chkSlash = document.getElementById('chk-trailing-slash');
+    const chkHttps = document.getElementById('chk-upgrade-https');
+    const chkHash = document.getElementById('chk-ignore-hash');
+    const chkIcons = document.getElementById('chk-keep-icons');
+
+    const btnClean = document.getElementById('btn-clean');
+    const btnHtml = document.getElementById('btn-dl-html');
+    const btnMd = document.getElementById('btn-dl-md');
+    const btnJson = document.getElementById('btn-dl-json');
+    const fileInput = document.getElementById('bm-file-input');
+    const dropzone = document.getElementById('bm-dropzone');
+
+    let latest = null;
+    let baseName = 'cleaned-bookmarks';
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function runCleaner() {
+      const text = rawInput.value;
+      if (!text.trim()) return;
+
+      try {
+        latest = cleanBookmarksAndSessions(text, {
+          folderMode: folderModeSelect.value,
+          stripTrackingParams: chkTracking.checked,
+          normalizeTrailingSlash: chkSlash.checked,
+          upgradeHttpToHttps: chkHttps.checked,
+          ignoreHashFragments: chkHash.checked,
+          keepIcons: chkIcons.checked,
+        });
+      } catch (err) {
+        const alerts = document.getElementById('bm-alerts');
+        alerts.replaceChildren(makeEl('div', 'alert-banner alert-error', `Parse error: ${err.message}`));
+        return;
+      }
+
+      const s = latest.stats;
+      document.getElementById('stat-total').textContent = String(s.totalInputCount);
+      document.getElementById('stat-kept').textContent = String(s.keptCount);
+      document.getElementById('stat-dups').textContent = String(s.duplicatesRemoved);
+      document.getElementById('stat-tracked').textContent = `${s.trackingUrlsCleaned} (${s.totalTrackingParamsStripped})`;
+      document.getElementById('stat-rejected').textContent = String(s.invalidOrDangerousRemoved);
+
+      const alerts = document.getElementById('bm-alerts');
+      alerts.replaceChildren();
+      if (s.duplicatesRemoved > 0 || s.trackingUrlsCleaned > 0 || s.httpsUpgradedCount > 0) {
+        alerts.appendChild(
+          makeEl(
+            'div',
+            'alert-banner alert-pass',
+            `Cleaned ${s.detectedFormat}: removed ${s.duplicatesRemoved} duplicate(s), stripped ${s.totalTrackingParamsStripped} tracking parameter(s) across ${s.trackingUrlsCleaned} URL(s), and upgraded ${s.httpsUpgradedCount} HTTP link(s) to HTTPS.`
+          )
+        );
+      }
+      if (latest.rejectedEntries.length > 0) {
+        const reasons = latest.rejectedEntries.slice(0, 4).map((r) => `${r.reason} (${r.rawUrl.slice(0, 34)})`).join(', ');
+        alerts.appendChild(
+          makeEl('div', 'alert-banner alert-warn', `Filtered ${latest.rejectedEntries.length} dead or dangerous entry(s): ${reasons}.`)
+        );
+      }
+
+      const badge = document.getElementById('bm-status-badge');
+      badge.className = 'badge badge-pass';
+      badge.textContent = `${s.keptCount} Clean Links · ${s.uniqueDomainCount} Domains`;
+
+      const chipWrap = document.getElementById('top-domains-container');
+      chipWrap.replaceChildren();
+      for (const d of latest.topDomains.slice(0, 12)) {
+        chipWrap.appendChild(makeEl('span', 'domain-chip', `${d.domain} · ${d.count}`));
+      }
+
+      const tbody = document.getElementById('bm-preview-tbody');
+      tbody.replaceChildren();
+      for (const [idx, bm] of latest.cleanedBookmarks.slice(0, 80).entries()) {
+        const tr = makeEl('tr');
+        tr.appendChild(makeEl('td', 'mono', String(idx + 1)));
+        const folderLabel = folderModeSelect.value === 'BY_DOMAIN'
+          ? bm.domain
+          : (bm.folderPath.join(' › ') || 'Root');
+        tr.appendChild(makeEl('td', '', folderLabel));
+        tr.appendChild(makeEl('td', '', bm.title));
+        tr.appendChild(makeEl('td', 'url-cell', bm.url));
+
+        const tdTags = makeEl('td');
+        if (bm.strippedParams.length > 0) {
+          tdTags.appendChild(makeEl('span', 'badge badge-warn', `-${bm.strippedParams.length} tracker(s)`));
+        }
+        if (bm.upgradedHttps) {
+          tdTags.appendChild(makeEl('span', 'badge badge-info', 'HTTPS'));
+        }
+        if (bm.strippedParams.length === 0 && !bm.upgradedHttps) {
+          tdTags.appendChild(makeEl('span', 'badge badge-pass', 'Clean'));
+        }
+        tr.appendChild(tdTags);
+        tbody.appendChild(tr);
+      }
+
+      const hasLinks = latest.cleanedBookmarks.length > 0;
+      btnHtml.disabled = !hasLinks;
+      btnMd.disabled = !hasLinks;
+      btnJson.disabled = !hasLinks;
+    }
+
+    function downloadText(content, mime, filename) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function loadPreset(fx) {
+      baseName = fx.fileName;
+      folderModeSelect.value = fx.recommendedOptions.folderMode;
+      chkTracking.checked = fx.recommendedOptions.stripTrackingParams;
+      chkSlash.checked = fx.recommendedOptions.normalizeTrailingSlash;
+      chkHttps.checked = fx.recommendedOptions.upgradeHttpToHttps;
+      chkHash.checked = fx.recommendedOptions.ignoreHashFragments;
+      chkIcons.checked = fx.recommendedOptions.keepIcons;
+      rawInput.value = fx.content;
+      runCleaner();
+    }
+
+    document.getElementById('btn-sample-chrome').addEventListener('click', () => loadPreset(BOOKMARK_SAMPLE_FIXTURES.CHROME_MESSY_45_BOOKMARKS_HTML));
+    document.getElementById('btn-sample-session').addEventListener('click', () => loadPreset(BOOKMARK_SAMPLE_FIXTURES.RESEARCH_TAB_SESSION_JSON));
+
+    btnClean.addEventListener('click', runCleaner);
+    for (const c of [folderModeSelect, chkTracking, chkSlash, chkHttps, chkHash, chkIcons]) {
+      c.addEventListener('change', runCleaner);
+    }
+
+    btnHtml.addEventListener('click', () => latest && downloadText(latest.exports.netscapeHtml, 'text/html;charset=utf-8', `${baseName}-clean.html`));
+    btnMd.addEventListener('click', () => latest && downloadText(latest.exports.markdownIndex, 'text/markdown;charset=utf-8', `${baseName}-index.md`));
+    btnJson.addEventListener('click', () => latest && downloadText(latest.exports.sessionJson, 'application/json;charset=utf-8', `${baseName}-session.json`));
+
+    function handleFile(file) {
+      if (!file) return;
+      baseName = file.name.replace(/\.[^.]+$/, '') || 'cleaned-bookmarks';
+      const reader = new FileReader();
+      reader.onload = () => {
+        rawInput.value = String(reader.result || '');
+        runCleaner();
+      };
+      reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFile(e.dataTransfer?.files?.[0]);
+    });
+
+    loadPreset(BOOKMARK_SAMPLE_FIXTURES.CHROME_MESSY_45_BOOKMARKS_HTML);
+  </script>
+</body>
+</html>
